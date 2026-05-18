@@ -18,7 +18,7 @@ Walk through every item in the notes and silently tag each one:
 - **Progress?** → Did it move the needle? Did something ship, unblock, or close out? Routine work and "kept the lights on" do NOT count as progress. Pick at most the **top 1–2** items that a boss would actually care about.
 - **Blocker?** → A real blocker is something **the user is stuck on** and can't unstick alone. Annoyances, slow reviews you haven't escalated yet, and "things are hard" do NOT count. Usually there is **0 or 1** real blocker.
 - **Need from boss?** → Does this item require a decision, a resource, or a call from [BOSS]? If the user can resolve it themselves this week, it is NOT an ask.
-- **Next week focus?** → The 1–2 things the user genuinely intends to push on next week. Not a backlog dump.
+- **This week focus?** → The 1–2 things the user genuinely intends to push on this week (the report goes out Monday, so "focus" means the week ahead starting today). Not a backlog dump.
 - **Drop** → Everything else. Routine syncs, dates of meetings, status-update filler, FYI items.
 
 If an item doesn't earn its place under one of the four sections, **drop it**. A shorter report with the right things beats a long report that buries them.
@@ -30,7 +30,7 @@ A short Slack-ready weekly report in **English**, using exactly these four secti
 1. **Biggest progress last week**
 2. **Biggest blocker / issue right now**
 3. **Need from [BOSS]** (decision, resource, or a call)
-4. **Focus for next week**
+4. **Focus for this week**
 
 ### Quality bar for each bullet — the "so what?" test
 
@@ -61,7 +61,7 @@ A vague bullet wastes [BOSS]'s time. Cut it or make it specific.
 *Need from [BOSS]*
 - ...   (or: None this week.)
 
-*Focus for next week*
+*Focus for this week*
 - ...
 ````
 
