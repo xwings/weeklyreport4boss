@@ -1,6 +1,6 @@
 ---
 name: weeklyreport4boss
-description: Use when the user says "I need a weekly report for my boss" (or similar) and pastes in raw weekly notes. Review and verify the notes, curate what matters, and produce a short casual Slack-ready report for [BOSS] in the required four-section format, with updates grouped by project and exactly one update per bullet.
+description: Use when the user says "I need a weekly report for my boss" (or similar) and pastes in raw weekly notes. Review and verify the notes, curate what matters, and produce a short casual Slack-ready report for [BOSS] in the required four-section format, with updates grouped by project and each update on its own short, indented bullet.
 ---
 
 # Weekly Report for [BOSS]
@@ -47,6 +47,8 @@ Inside each section, group updates under project subheadings. Keep all updates f
 
 Every bullet must contain exactly **one independently reportable update**. Never compress several key points into one bullet just to make the report shorter.
 
+If one project has two updates, write two separate indented bullets under that project. Never place both updates on the same line. Keep each bullet short and clear: lead with the outcome, ask, blocker, or next step, and remove background that [BOSS] does not need.
+
 Split a bullet when it contains more than one:
 
 - deliverable or milestone;
@@ -57,9 +59,9 @@ Split a bullet when it contains more than one:
 
 Words such as `and`, `also`, `plus`, semicolons, or slash-separated phrases are warning signs. Split the line unless the extra phrase only explains the direct impact or reason for the same update.
 
-Allowed: `- Shipped the billing fix, which removes the launch blocker.` This is one update plus its impact.
+Allowed: `  - Shipped the billing fix, removing the launch blocker.` This is one update plus its impact.
 
-Not allowed: `- Shipped the billing fix and completed the vendor migration.` These are two updates and must be two bullets.
+Not allowed: `  - Shipped the billing fix and completed the vendor migration.` These are two updates and must be two bullets.
 
 Do not hide extra updates in parentheses or after a dash. Do not combine updates merely because they belong to the same project.
 
@@ -71,9 +73,9 @@ A vague bullet wastes [BOSS]'s time. Cut it or make it specific.
 
 ### Rules
 
-- **Short but complete.** Prefer 1–2 bullets per project in each section. Use more only when every line is a distinct, boss-relevant update. Never merge updates to meet a bullet limit.
-- **Project-grouped.** Within each of the four sections, use a project subheading followed by that project's update bullets.
-- **Atomic lines.** Write every bullet on one line and include exactly one update. Project subheadings and empty-section messages are not update bullets.
+- **Short and clear.** Keep each bullet to one concise sentence or phrase. Prefer 1–2 bullets per project in each section. Use more only when every line is a distinct, boss-relevant update. Never merge updates to meet a bullet limit.
+- **Project-grouped and indented.** Within each section, use a project subheading followed by its update bullets. Indent every update bullet by two spaces so the project-to-update relationship is obvious.
+- **Atomic lines.** Put each update on its own indented line and include exactly one update. If a project has two updates, it must have two bullet lines. Project subheadings and empty-section messages are not update bullets.
 - **Casual tone.** Talk like a person on Slack. "Shipped the new dashboard", not "Successfully delivered the dashboard initiative." No buzzwords (leveraged, aligned, drove, spearheaded). Contractions and first-person are fine.
 - **Section 3 is the most important.** If the user needs a **call** with [BOSS], mark it with **`[CALL REQUESTED]`** at the start of the bullet. Be specific about what the decision / resource / call is for. If nothing is needed this week, write `None this week.` — do not invent asks.
 - **Plain language.** No jargon [BOSS] wouldn't already know. Spell out project-specific acronyms on first use.
@@ -87,26 +89,26 @@ A vague bullet wastes [BOSS]'s time. Cut it or make it specific.
 
 *Biggest progress last week*
 _Project Alpha_
-- Shipped ...
-- Completed ...
+  - Shipped ...
+  - Completed ...
 
 _Project Beta_
-- Unblocked ...
+  - Unblocked ...
 
 *Biggest blocker / issue right now*
 _Project Alpha_
-- Waiting on ...
+  - Waiting on ...
 
 *Need from [BOSS]*
 _Project Beta_
-- [CALL REQUESTED] Need your call on ...
+  - [CALL REQUESTED] Need your call on ...
 
 *Focus for this week*
 _Project Alpha_
-- Finish ...
+  - Finish ...
 
 _Project Beta_
-- Validate ...
+  - Validate ...
 ````
 
 (Use Slack-style `*bold*` section headers and `_italic_` project subheadings, not Markdown `**bold**`.)
@@ -122,7 +124,7 @@ Do not provide the first draft immediately. Re-read the raw notes and audit the 
 3. **Atomicity check:** Ask whether any bullet reports two actions, outcomes, asks, blockers, or next steps. If yes, split it.
 4. **Section check:** Confirm every bullet is in the correct one of the four sections and is not duplicated elsewhere.
 5. **Boss-value check:** Apply the "so what?" test and remove filler.
-6. **Format check:** Confirm the four exact section headers remain in order, every update bullet is one line, and the report is inside one fenced code block.
+6. **Format check:** Confirm the four exact section headers remain in order, every update has its own short two-space-indented bullet line, and the report is inside one fenced code block.
 
 Only send the report after all six checks pass. If a check fails, revise and run the audit again.
 
