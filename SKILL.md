@@ -1,6 +1,6 @@
 ---
 name: weeklyreport4boss
-description: Use when the user says "I need a weekly report for my boss" (or similar) and pastes in raw weekly notes. Reviews the notes, picks out what actually matters, and produces a short casual Slack-ready weekly report for [BOSS] in the required four-section format.
+description: Use when the user says "I need a weekly report for my boss" (or similar) and pastes in raw weekly notes. Review and verify the notes, curate what matters, and produce a short casual Slack-ready report for [BOSS] in the required four-section format, with updates grouped by project and exactly one update per bullet.
 ---
 
 # Weekly Report for [BOSS]
@@ -9,21 +9,30 @@ Trigger: the user asks for a weekly report for their boss and pastes long-form n
 
 This is a **Slack message to a boss**, not an enterprise status report. Casual, plain, human.
 
-## Step 1 — Review the input before writing
+## Step 1 — Extract updates by project
 
 Do NOT start writing the report straight from the notes. The raw notes always contain too much: routine meetings, in-flight chores, half-done thoughts, items that aren't a real blocker, etc. Your job is to **curate**, not transcribe.
 
-Walk through every item in the notes and silently tag each one:
+Read all notes once for context. Then read them again and create a silent inventory of distinct updates. For every update:
 
-- **Progress?** → Did it move the needle? Did something ship, unblock, or close out? Routine work and "kept the lights on" do NOT count as progress. Pick at most the **top 1–2** items that a boss would actually care about.
+1. Assign it to exactly one named project or workstream.
+2. Split it into separate updates if it contains more than one independently reportable fact.
+3. Tag it for exactly one of the four report sections below.
+4. Drop it deliberately if it is routine or not important enough for [BOSS].
+
+Use the project name from the notes. If no formal name exists, use a short, specific workstream name such as `Hiring`, `Platform migration`, or `Customer onboarding`. Do not use vague groups such as `Other` or `Misc` unless there is genuinely no clearer grouping.
+
+Tag each update as follows:
+
+- **Progress?** → Did it move the needle? Did something ship, unblock, or close out? Routine work and "kept the lights on" do NOT count as progress. Keep only the strongest updates for each project.
 - **Blocker?** → A real blocker is something **the user is stuck on** and can't unstick alone. Annoyances, slow reviews you haven't escalated yet, and "things are hard" do NOT count. Usually there is **0 or 1** real blocker.
 - **Need from boss?** → Does this item require a decision, a resource, or a call from [BOSS]? If the user can resolve it themselves this week, it is NOT an ask.
-- **This week focus?** → The 1–2 things the user genuinely intends to push on this week (the report goes out Monday, so "focus" means the week ahead starting today). Not a backlog dump.
+- **This week focus?** → What the user genuinely intends to push on this week (the report goes out Monday, so "focus" means the week ahead starting today). Not a backlog dump.
 - **Drop** → Everything else. Routine syncs, dates of meetings, status-update filler, FYI items.
 
 If an item doesn't earn its place under one of the four sections, **drop it**. A shorter report with the right things beats a long report that buries them.
 
-## Step 2 — Write the report
+## Step 2 — Draft the report by section and project
 
 A short Slack-ready weekly report in **English**, using exactly these four sections, in this order, with these exact headers:
 
@@ -31,6 +40,28 @@ A short Slack-ready weekly report in **English**, using exactly these four secti
 2. **Biggest blocker / issue right now**
 3. **Need from [BOSS]** (decision, resource, or a call)
 4. **Focus for this week**
+
+Inside each section, group updates under project subheadings. Keep all updates for the same project together. Omit projects that have no relevant update for that section.
+
+### One bullet = one update
+
+Every bullet must contain exactly **one independently reportable update**. Never compress several key points into one bullet just to make the report shorter.
+
+Split a bullet when it contains more than one:
+
+- deliverable or milestone;
+- decision or request;
+- blocker or risk;
+- next action or focus item; or
+- status change that could stand alone in the report.
+
+Words such as `and`, `also`, `plus`, semicolons, or slash-separated phrases are warning signs. Split the line unless the extra phrase only explains the direct impact or reason for the same update.
+
+Allowed: `- Shipped the billing fix, which removes the launch blocker.` This is one update plus its impact.
+
+Not allowed: `- Shipped the billing fix and completed the vendor migration.` These are two updates and must be two bullets.
+
+Do not hide extra updates in parentheses or after a dash. Do not combine updates merely because they belong to the same project.
 
 ### Quality bar for each bullet — the "so what?" test
 
@@ -40,7 +71,9 @@ A vague bullet wastes [BOSS]'s time. Cut it or make it specific.
 
 ### Rules
 
-- **Short.** 1–2 bullets per section, one line each when possible. Three only if each one earns it.
+- **Short but complete.** Prefer 1–2 bullets per project in each section. Use more only when every line is a distinct, boss-relevant update. Never merge updates to meet a bullet limit.
+- **Project-grouped.** Within each of the four sections, use a project subheading followed by that project's update bullets.
+- **Atomic lines.** Write every bullet on one line and include exactly one update. Project subheadings and empty-section messages are not update bullets.
 - **Casual tone.** Talk like a person on Slack. "Shipped the new dashboard", not "Successfully delivered the dashboard initiative." No buzzwords (leveraged, aligned, drove, spearheaded). Contractions and first-person are fine.
 - **Section 3 is the most important.** If the user needs a **call** with [BOSS], mark it with **`[CALL REQUESTED]`** at the start of the bullet. Be specific about what the decision / resource / call is for. If nothing is needed this week, write `None this week.` — do not invent asks.
 - **Plain language.** No jargon [BOSS] wouldn't already know. Spell out project-specific acronyms on first use.
@@ -53,22 +86,48 @@ A vague bullet wastes [BOSS]'s time. Cut it or make it specific.
 *Weekly Report — [Week of YYYY-MM-DD]*
 
 *Biggest progress last week*
-- ...
+_Project Alpha_
+- Shipped ...
+- Completed ...
 
-*Biggest blocker / issue*
-- ...   (or: No real blocker this week.)
+_Project Beta_
+- Unblocked ...
+
+*Biggest blocker / issue right now*
+_Project Alpha_
+- Waiting on ...
 
 *Need from [BOSS]*
-- ...   (or: None this week.)
+_Project Beta_
+- [CALL REQUESTED] Need your call on ...
 
 *Focus for this week*
-- ...
+_Project Alpha_
+- Finish ...
+
+_Project Beta_
+- Validate ...
 ````
 
-(Slack-style `*bold*` markers, not Markdown `**bold**`.)
+(Use Slack-style `*bold*` section headers and `_italic_` project subheadings, not Markdown `**bold**`.)
+
+If an entire section has no updates, omit project subheadings and write only the appropriate fallback line: `No real blocker this week.` or `None this week.`
+
+## Step 3 — Rethink and audit before answering
+
+Do not provide the first draft immediately. Re-read the raw notes and audit the draft in this order:
+
+1. **Coverage check:** Account for every meaningful raw-note item as included or deliberately dropped.
+2. **Project check:** Confirm every bullet sits under the correct project and all bullets for that project are together within the section.
+3. **Atomicity check:** Ask whether any bullet reports two actions, outcomes, asks, blockers, or next steps. If yes, split it.
+4. **Section check:** Confirm every bullet is in the correct one of the four sections and is not duplicated elsewhere.
+5. **Boss-value check:** Apply the "so what?" test and remove filler.
+6. **Format check:** Confirm the four exact section headers remain in order, every update bullet is one line, and the report is inside one fenced code block.
+
+Only send the report after all six checks pass. If a check fails, revise and run the audit again.
 
 ## If the input is thin or ambiguous
 
 If after curating the notes a section genuinely has nothing worth reporting, say so honestly in that section ("No real blocker this week.", "None this week.") — don't pad.
 
-If the notes are ambiguous about what's actually the biggest item vs filler, ask the user **one targeted follow-up** to disambiguate (e.g., "Of these three things, which one would you want [BOSS] to notice first?"). Don't ask a generic "anything else?".
+If the notes are ambiguous about a project name, use a concise descriptive workstream name. If they are ambiguous about what's actually the biggest item vs filler, ask the user **one targeted follow-up** to disambiguate (e.g., "Of these three things, which one would you want [BOSS] to notice first?"). Don't ask a generic "anything else?".
