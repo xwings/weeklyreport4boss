@@ -19,6 +19,7 @@ Read all notes once for context. Then read them again and create a silent invent
 2. Split it into separate updates if it contains more than one independently reportable fact.
 3. Tag it for exactly one of the four report sections below.
 4. Drop it deliberately if it is routine or not important enough for [BOSS].
+5. With tags [*] means important 
 
 Use the project name from the notes. If no formal name exists, use a short, specific workstream name such as `Hiring`, `Platform migration`, or `Customer onboarding`. Do not use vague groups such as `Other` or `Misc` unless there is genuinely no clearer grouping.
 
